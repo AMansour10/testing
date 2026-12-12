@@ -6,6 +6,7 @@ import Pages.RegisterPage;
 import Utils.Config;
 import io.cucumber.java.After;
 import io.cucumber.java.AfterAll;
+import io.cucumber.java.AfterStep;
 import io.cucumber.java.Before;
 import io.cucumber.java.Scenario;
 import org.openqa.selenium.Cookie;
@@ -114,6 +115,12 @@ public class Hooks {
         }
         home.logout();
         accountEnsured = true;
+    }
+
+    /** Small pause after every step so the demo is easy to follow. */
+    @AfterStep
+    public void pauseBetweenSteps() throws InterruptedException {
+        Thread.sleep(700);
     }
 
     @After
