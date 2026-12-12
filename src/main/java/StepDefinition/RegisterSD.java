@@ -41,8 +41,9 @@ public class RegisterSD {
 
     @And("User enter the email")
     public void user_enter_the_email() {
-        // A fresh, unique email every run so registration never collides.
-        String uniqueEmail = "abdelrahman.test." + (System.currentTimeMillis() / 1000) + "@example.com";
+        // His own Gmail with a +tag so it is unique every run and
+        // registration never collides with an existing account.
+        String uniqueEmail = "bodymansour50+" + (System.currentTimeMillis() / 1000) + "@gmail.com";
         register().enterEmail(uniqueEmail);
     }
 

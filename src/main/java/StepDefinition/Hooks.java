@@ -120,7 +120,7 @@ public class Hooks {
     /** Small pause after every step so the demo is easy to follow. */
     @AfterStep
     public void pauseBetweenSteps() throws InterruptedException {
-        Thread.sleep(700);
+        Thread.sleep(1200);
     }
 
     @After
