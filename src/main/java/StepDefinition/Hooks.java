@@ -36,7 +36,7 @@ public class Hooks {
     private static boolean accountEnsured = false;
 
     @Before
-    public void setUp() {
+    public void setUp(Scenario scenario) {
         if (driver == null) {
             driver = createChromeDriver();
             // Start clean (empty cart, logged out) but keep the Cloudflare
@@ -53,7 +53,12 @@ public class Hooks {
             }
             driver.navigate().refresh();
         }
-        ensureAccount();
+        // Only prepare the test account right before a scenario that needs
+        // it, so the run visibly starts with the Register scenario itself.
+        String name = scenario.getName().toLowerCase();
+        if (name.contains("login with valid") || name.contains("reset password successfully")) {
+            ensureAccount();
+        }
     }
 
     private WebDriver createChromeDriver() {
